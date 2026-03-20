@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestión de Usuarios - SQA{% endblock title %}</title>
+    {% load django_bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .premium-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border: none; border-radius: 15px; overflow: hidden; }
+        .premium-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .navbar { background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); color: white; margin-bottom: 2rem; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark shadow-sm py-3">
+        <div class="container justify-content-center">
+            <span class="navbar-brand mb-0 h1">Directorio de Usuarios SQA</span>
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}
+
+        {% endblock content %}
+    </div>
+</body>
+
+</html>

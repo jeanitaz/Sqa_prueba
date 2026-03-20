@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Usuarios - SQA{% endblock %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+    {% for user in users %}
+    <div class="col">
+        <div class="card premium-card h-100 shadow-sm border-0">
+            <div class="position-relative">
+                <img src="{{ user.picture.large }}" class="card-img-top" alt="{{ user.name.first }}" style="height: 250px; object-fit: cover;">
+                <span class="position-absolute top-0 end-0 m-3 badge rounded-pill bg-primary shadow-sm">
+                    {{ user.nat }}
+                </span>
+            </div>
+            <div class="card-body text-center">
+                <h5 class="card-title fw-bold">{{ user.name.first }} {{ user.name.last }}</h5>
+                <p class="card-text text-muted mb-3">
+                    {{ user.location.city }}, {{ user.location.country }}
+                </p>
+                <div class="d-grid">
+                    <a href="{% url 'user_detail' user.login.uuid %}?page={{ current_page }}" class="btn btn-primary rounded-pill btn-sm py-2">
+                        Ver Perfil Detallado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <p class="lead text-muted">No se pudieron cargar los usuarios de la API.</p>
+    </div>
+    {% endfor %}
+</div>
+<nav aria-label="Navegación de usuarios" class="my-5">
+    <ul class="pagination justify-content-center">
+        {% if prev_page %}
+        <li class="page-item mx-1">
+            <a class="page-link rounded-pill px-4 shadow-sm border-0" href="?page={{ prev_page }}" aria-label="Anterior">
+                <span aria-hidden="true">&laquo; Anterior</span>
+            </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled mx-1">
+            <span class="page-link rounded-pill px-4 shadow-sm border-0">&laquo; Anterior</span>
+        </li>
+        {% endif %}
+
+        <li class="page-item active mx-1">
+            <span class="page-link rounded-pill px-4 shadow-sm border-0">{{ current_page }}</span>
+        </li>
+
+        <li class="page-item mx-1">
+            <a class="page-link rounded-pill px-4 shadow-sm border-0" href="?page={{ next_page }}" aria-label="Siguiente">
+                <span aria-hidden="true">Siguiente &raquo;</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+{% endblock %}

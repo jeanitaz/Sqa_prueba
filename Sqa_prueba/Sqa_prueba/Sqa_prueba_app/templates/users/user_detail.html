@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Usuario - {{ user.name.first }}{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <a href="{% url 'user_list' %}?page={{ page }}" class="btn btn-link text-decoration-none mb-4">
+        &larr; Volver a la lista
+    </a>
+</div>
+
+<div class="card premium-card shadow-lg p-4 mb-5">
+    <div class="row g-0 align-items-center">
+        <div class="col-md-4 text-center">
+            <img src="{{ user.picture.large }}" class="img-fluid rounded-circle shadow border border-5 border-white mb-3" alt="{{ user.name.first }}" style="width: 200px; height: 200px; object-fit: cover;">
+            <div class="d-flex justify-content-center gap-2 mb-3">
+                <img src="{{ user.picture.medium }}" class="rounded shadow-sm" alt="medium" style="width: 60px;">
+                <img src="{{ user.picture.thumbnail }}" class="rounded shadow-sm" alt="thumbnail" style="width: 60px;">
+            </div>
+        </div>
+        <div class="col-md-8 px-md-4">
+            <div class="card-body">
+                <h2 class="card-title fw-bold text-primary mb-1">{{ user.name.first }} {{ user.name.last }}</h2>
+                <p class="text-muted mb-4 fs-5">{{ user.email }}</p>
+                
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label class="text-uppercase text-muted small fw-bold d-block">País</label>
+                        <span>{{ user.location.country }}</span>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-uppercase text-muted small fw-bold d-block">Ciudad</label>
+                        <span>{{ user.location.city }}</span>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <hr class="text-muted opacity-25">
+                    </div>
+                    <div class="col-6">
+                        <label class="text-uppercase text-muted small fw-bold d-block">Edad</label>
+                        <span>{{ user.dob.age }} años</span>
+                    </div>
+                    <div class="col-6">
+                        <label class="text-uppercase text-muted small fw-bold d-block">Género</label>
+                        <span>{{ user.gender|capfirst }}</span>
+                    </div>
+                    <div class="col-6 mt-3">
+                        <label class="text-uppercase text-muted small fw-bold d-block">Coordenadas</label>
+                        <span class="badge bg-secondary">{{ user.location.coordinates.latitude }}, {{ user.location.coordinates.longitude }}</span>
+                    </div>
+                    <div class="col-6 mt-3">
+                        <label class="text-uppercase text-muted small fw-bold d-block">Zona Horaria</label>
+                        <span class="small">{{ user.location.timezone.description }} ({{ user.location.timezone.offset }})</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
